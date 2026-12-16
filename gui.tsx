@@ -19,7 +19,7 @@ const draftTime = (at: number) => {
 }
 
 const css = `
-[data-slot="session-plugin-pill-popover"]:has(.dm) > div:first-child { display: none; }
+[data-slot="session-plugin-pill-popover"]:has(.dm) > div:first-child:not(.dm) { display: none; }
 .dm { display: flex; flex-direction: column; gap: 1px; }
 .dm:focus { outline: none; }
 .dm-row { position: relative; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 6px 0 12px; border-radius: 4px; font-size: 13px; font-weight: 440; line-height: var(--line-height-compact); letter-spacing: -.04px; }
