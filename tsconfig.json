@@ -13,7 +13,6 @@
     "index.ts",
     "rpc.ts",
     "tui.ts",
-    "gui.tsx",
     "virtual.d.ts"
   ]
 }

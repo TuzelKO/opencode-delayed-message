@@ -206,11 +206,16 @@ export default Plugin.define({
         return { ok: true, fireAt }
       },
       deliver: async (input) => {
-        const { sessionID, id } = input as { sessionID: string; id: string }
+        const { sessionID, id, expectedFireAt } = input as {
+          sessionID: string
+          id: string
+          expectedFireAt?: number
+        }
         if (claimed.has(id)) return { status: "delivered" }
         if (delivering.has(id)) return { status: "busy" }
         const stored = (await ctx.storage.get(key(id))) as Job | undefined
         if (!stored || stored.sessionID !== sessionID) return { status: "missing" }
+        if (expectedFireAt !== undefined && stored.fireAt !== expectedFireAt) return { status: "stale" }
         return { status: await deliver(stored) }
       },
     })

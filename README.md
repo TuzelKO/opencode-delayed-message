@@ -48,8 +48,8 @@ Or straight from Git:
 opencode plugin add github:TuzelKO/opencode-delayed-message
 ```
 
-Requires OpenCode V2. The desktop app and the terminal UI each have a pill; the command
-itself works anywhere.
+Requires OpenCode V2. The Desktop GUI uses plugin contract 1.22; the terminal UI has a
+pill, and the command itself works anywhere.
 
 ## 🚀 Usage
 
@@ -177,17 +177,18 @@ waits for the next time that directory loads.
   `update`, `deliver`, and the events `scheduled`, `fired`, `cancelled`.
 - The TUI pill renders in `session.composer.top`, follows the same events, and opens a
   `dialog.select`; `update` changes the text or time in place and re-arms the timer.
-- The GUI main process mirrors `scheduled` jobs into its own storage and arms Node timers.
-  When one is due it calls `deliver` with the job's directory, which boots the location
-  and delivers the message even though the server-side timer is gone.
+- The GUI window half mirrors `scheduled` jobs into shared plugin state and removes fired or
+  cancelled ones. The app half polls that state, arms its own timers, and calls `deliver` with
+  the job's server and directory, so delivery still works after the location is evicted.
 
 ## 🛠 Development
 
 ```sh
 npm install
-npm run build   # emits gui-experimental.cjs
+npm run check
 ```
 
+The Desktop GUI is loaded directly from `gui/plugin.toml`; there is no bundle step.
 Point OpenCode at the checkout while developing:
 
 ```jsonc

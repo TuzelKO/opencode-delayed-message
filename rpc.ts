@@ -55,13 +55,14 @@ export const Delayed = {
     },
     // The desktop app's main process owns a timer outside the location, so it
     // can ask for delivery after the location that scheduled the job was
-    // evicted. Status is "delivered" | "missing" | "busy" | "failed".
+    // evicted. Status is "delivered" | "missing" | "busy" | "failed" | "stale".
     deliver: {
       input: {
         type: "object",
         properties: {
           sessionID: { type: "string" },
           id: { type: "string" },
+          expectedFireAt: { type: "number" },
         },
         required: ["sessionID", "id"],
         additionalProperties: false,

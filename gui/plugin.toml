@@ -1,0 +1,14 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "delayed-message"
+name = "Delayed Message"
+version = "0.3.8"
+contract = "1.22"
+entry = "init.ts"
+app = "app.ts"
+description = "Schedule a message that wakes an OpenCode session later."
+capabilities = ["server-rpc"]
+license = "MIT"
+homepage = "https://github.com/TuzelKO/opencode-delayed-message#readme"
+
+[[stores]]
+name = "pending"
